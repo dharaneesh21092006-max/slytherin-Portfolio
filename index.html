@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharaneesh | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --accent: #7c6ef7;
+    --accent2: #4fd8c4;
+    --accent3: #f7a35c;
+    --text: #f0effe;
+    --muted: #8b88a8;
+    --border: rgba(124,110,247,0.18);
+    --card: rgba(26,26,36,0.8);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: color 0.2s;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 40%, rgba(124,110,247,0.12), transparent),
+                radial-gradient(ellipse 50% 50% at 20% 70%, rgba(79,216,196,0.08), transparent);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: linear-gradient(rgba(124,110,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,110,247,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 780px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(124,110,247,0.1);
+    border: 1px solid rgba(124,110,247,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform: scale(1); }
+    50% { opacity:0.5; transform: scale(1.4); }
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .h1-grad {
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 70%, var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-dept {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 500;
+    color: var(--accent3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-desc {
+    font-size: 1.1rem; color: var(--muted); font-weight: 300;
+    line-height: 1.8; max-width: 520px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--accent), #5a4de8);
+    color: #fff; border: none;
+    padding: 0.75rem 1.8rem;
+    border-radius: 100px; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,110,247,0.35); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--text);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.75rem 1.8rem;
+    border-radius: 100px; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline:hover { border-color: var(--accent); background: rgba(124,110,247,0.08); }
+
+  /* SKILLS */
+  .section { padding: 5rem 3rem; }
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700; line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px; border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+  .skill-cell {
+    background: var(--card); padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    transition: background 0.2s;
+  }
+  .skill-cell:hover { background: rgba(124,110,247,0.08); }
+  .skill-icon { font-size: 1.5rem; }
+  .skill-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem; }
+  .skill-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+  .skill-bar { height: 3px; background: var(--bg3); border-radius: 100px; margin-top: 0.5rem; }
+  .skill-fill { height: 100%; border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.6rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    text-decoration: none; color: inherit;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(124,110,247,0.4);
+    box-shadow: 0 12px 32px rgba(124,110,247,0.15);
+  }
+  .project-num {
+    font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700;
+    color: var(--accent); letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .project-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .project-title {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-size: 0.7rem; font-weight: 500;
+    background: rgba(124,110,247,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(124,110,247,0.25);
+    padding: 0.2rem 0.6rem; border-radius: 100px;
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--accent2);
+    text-decoration: none;
+    margin-top: auto;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 10px; }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: center;
+  }
+  .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1rem; font-size: 0.95rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* CONTACT */
+  .contact-inner {
+    background: linear-gradient(135deg, rgba(124,110,247,0.1), rgba(79,216,196,0.06));
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 3rem; text-align: center;
+  }
+  .contact-inner h2 { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .contact-inner p { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 0.78rem; color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .divider {
+    height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 3rem;
+  }
+
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .divider { margin: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dharaneesh</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for opportunities
+    </div>
+    <h1><span class="h1-grad">Dharaneesh</span></h1>
+    <div class="hero-dept">B.E. Robotics &amp; Automation — Web Developer &amp; Designer</div>
+    <p class="hero-desc">
+      Bridging the worlds of engineering precision and creative design. I craft immersive web experiences — from pixel-perfect UIs to fully functional applications that solve real problems.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work ↓</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-label">What I do</div>
+  <div class="section-title">Skills &amp; Technologies</div>
+  <div class="skills-grid">
+    <div class="skill-cell">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">UI / UX Design</div>
+      <div class="skill-desc">Wireframing, prototyping, and crafting user-first interfaces</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">HTML &amp; CSS</div>
+      <div class="skill-desc">Semantic markup, responsive layouts, animations</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">🔧</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-desc">DOM manipulation, APIs, interactive components</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Responsive Design</div>
+      <div class="skill-desc">Mobile-first approach for all screen sizes</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">Robotics &amp; IoT</div>
+      <div class="skill-desc">Automation systems, embedded web interfaces</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">🚀</div>
+      <div class="skill-name">GitHub Pages</div>
+      <div class="skill-desc">Version control, deployment &amp; project hosting</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-label">My work</div>
+  <div class="section-title">Featured Projects</div>
+  <div class="projects-grid">
+
+    <a href="https://dharaneesh21092006-max.github.io/BuildCom/" target="_blank" class="project-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div class="project-icon" style="background:rgba(124,110,247,0.15);">🏗️</div>
+        <div class="project-num">01</div>
+      </div>
+      <div class="project-title">BuildCom</div>
+      <p class="project-desc">A construction &amp; commerce platform with a clean, modern interface — showcasing product listings, service categories, and brand presence for the building industry.</p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive</span>
+      </div>
+      <div class="project-link">Live Preview →</div>
+    </a>
+
+    <a href="https://dharaneesh21092006-max.github.io/RestaurantApp/" target="_blank" class="project-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div class="project-icon" style="background:rgba(247,163,92,0.15);">🍽️</div>
+        <div class="project-num">02</div>
+      </div>
+      <div class="project-title">RestaurantApp</div>
+      <p class="project-desc">A fully designed restaurant web app featuring menu browsing, food categories, and an engaging layout to bring the dining experience to the digital world.</p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">UI Design</span><span class="tag">Web App</span>
+      </div>
+      <div class="project-link">Live Preview →</div>
+    </a>
+
+    <a href="https://dharaneesh21092006-max.github.io/Productivity-Tool/" target="_blank" class="project-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div class="project-icon" style="background:rgba(79,216,196,0.15);">📋</div>
+        <div class="project-num">03</div>
+      </div>
+      <div class="project-title">Productivity Tool</div>
+      <p class="project-desc">A sleek task and productivity management tool built to help users organize their day, track goals, and stay focused with a minimal, distraction-free interface.</p>
+      <div class="project-tags">
+        <span class="tag">JavaScript</span><span class="tag">CSS</span><span class="tag">Local Storage</span><span class="tag">UX</span>
+      </div>
+      <div class="project-link">Live Preview →</div>
+    </a>
+
+    <a href="https://dharaneesh21092006-max.github.io/Organic/" target="_blank" class="project-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div class="project-icon" style="background:rgba(80,180,100,0.15);">🌿</div>
+        <div class="project-num">04</div>
+      </div>
+      <div class="project-title">Organic</div>
+      <p class="project-desc">A natural &amp; organic products landing page featuring earthy aesthetics, product showcases, and a clean UI that communicates health, freshness, and sustainability.</p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Landing Page</span><span class="tag">Design</span>
+      </div>
+      <div class="project-link">Live Preview →</div>
+    </a>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">About me</div>
+      <div class="section-title" style="margin-bottom:1.5rem;">Engineering Meets<br>Creative Design</div>
+      <p>I'm Dharaneesh, a student of B.E. Robotics &amp; Automation who discovered a deep passion for web development and design. I believe that engineering thinking makes for better developers — precision, logic, and problem-solving at the core.</p>
+      <p>My projects span from business-facing websites to productivity tools, each reflecting my commitment to clean code, thoughtful design, and seamless user experiences.</p>
+      <p>I'm always exploring new technologies and design patterns, combining my technical background with a sharp visual sensibility.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Projects Live</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Technologies Used</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Responsive Designs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Curiosity Level</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="contact-inner">
+    <h2>Let's Build Something Together</h2>
+    <p>Open to collaborations, internships, and exciting opportunities in web development and design.</p>
+    <div class="contact-links">
+      <a href="https://dharaneesh21092006-max.github.io/BuildCom/" target="_blank" class="btn-primary">BuildCom ↗</a>
+      <a href="https://dharaneesh21092006-max.github.io/RestaurantApp/" target="_blank" class="btn-outline">RestaurantApp ↗</a>
+      <a href="https://dharaneesh21092006-max.github.io/Productivity-Tool/" target="_blank" class="btn-outline">Productivity Tool ↗</a>
+      <a href="https://dharaneesh21092006-max.github.io/Organic/" target="_blank" class="btn-outline">Organic ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Dharaneesh · B.E. Robotics &amp; Automation · Crafted with code &amp; creativity</p>
+</footer>
+
+</body>
+</html>
